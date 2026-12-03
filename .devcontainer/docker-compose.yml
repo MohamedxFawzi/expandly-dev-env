@@ -1,6 +1,6 @@
 services:
   mariadb:
-    image: docker.io/mariadb:11.8
+    image: docker.io/mariadb:11.8@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
@@ -36,13 +36,13 @@ services:
   #      MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
   redis-cache:
-    image: docker.io/redis:alpine
+    image: docker.io/redis:alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
 
   redis-queue:
-    image: docker.io/redis:alpine
+    image: docker.io/redis:alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
 
   frappe:
-    image: docker.io/frappe/bench:latest
+    image: docker.io/frappe/bench:latest@sha256:19a8ba39322d52ab62dde69a42a74b32316562856743b88a2c8f9210517a34b2
     # If you want to build the current bench image the Containerfile is in this Repo.
     # build: ../images/bench
     command: sleep infinity
