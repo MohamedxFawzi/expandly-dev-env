@@ -53,3 +53,23 @@ To start over, delete `development/frappe-bench` and run it again.
 
 Only change `apps.json`, `setup.sh` or `docker-compose.yml` through a Pull Request
 agreed with the whole team, then everyone recreates their bench.
+
+## Notes and troubleshooting
+
+- **Use one method only:** open the project with VS Code > "Reopen in Container".
+  Do not also start the containers manually with `docker compose`. Each method creates a
+  separate MariaDB volume, and mixing them gives `Access denied for user ... (1045)`.
+- **Recommended way to run the setup** (keeps VS Code responsive and survives a closed window):
+  ```
+  cd /workspace/development
+  setsid nohup bash setup.sh > setup.log 2>&1 < /dev/null &
+  tail -n 5 setup.log
+  ```
+  It is finished when the log ends with `Done. Start the server with: ...`.
+  Keep the `frappe-bench` folder collapsed in the VS Code Explorer while it runs.
+  If VS Code says "The window is not responding", choose **Keep Waiting**.
+- **If the setup fails** (for example a network timeout): run `rm -rf frappe-bench` and start it again.
+  The script refuses to reuse a half-built bench.
+- **First login wizard:** use the same values on every machine so screenshots match:
+  Company Name `Test Company`, Abbreviation `TC`, Chart of Accounts `Standard`.
+  Login: `Administrator` / `admin`.

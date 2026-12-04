@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run inside the dev container, from /workspace/development:  bash setup.sh
 set -euo pipefail
+export UV_HTTP_TIMEOUT=300
 cd "$(dirname "$0")"
 
 FRAPPE_BRANCH="v16.62.2"
